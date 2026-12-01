@@ -1,6 +1,8 @@
 body {
     margin: 0;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     position: relative;
     background-color: rgb(255, 249, 179);;
     color: #B98951;
@@ -32,9 +34,19 @@ footer {
     color: #B98951;
 }
 
+footer
+{
+    margin-top: auto;
+}
+
 .nome-site {
     font-family: Georgia, serif;
     font-size: 28px;
+}
+
+#aviso
+{
+    font-style: italic;
 }
 
 .barra-favoritos:hover
@@ -92,7 +104,7 @@ aside {
     border-radius: 5px;
 }
 
-.card-livro {
+.card-livro{
     background:#211323ad;
     backdrop-filter: blur(5px);
     border: 1px solid #B98951;
@@ -143,6 +155,7 @@ aside {
 }
 
 .formulario {
+    
     background:#211323ad;
     backdrop-filter: blur(5px);
     border: 1px solid #B98951;
@@ -211,6 +224,13 @@ aside {
     background-color: #B98951;
 }
 
+.dados-compra
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
 #pesquisa::placeholder
 {
     color: #211323;

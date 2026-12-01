@@ -61,14 +61,30 @@ function selecionarLivroFavorito(indice) {
     let favoritos = JSON.parse(localStorage.getItem("livrosFavoritos")) || [];
 
     const existe = favoritos.some(function(livro) {
-        alert("Livro já adicionado aos favoritos!");
+        Swal.fire({
+            title: 'Livro já adicionado!',
+            text: 'O livro já foi adicionado à sua estante.',
+            icon: 'warning',
+            background: '#211323',
+            color: '#B98951',
+            confirmButtonText: 'Entendi',
+            confirmButtonColor: '#583D59'
+        });
         return livro.nome === livros[indice].nome;
     });
 
     if (!existe) {
         favoritos.push(livros[indice]);
         localStorage.setItem("livrosFavoritos", JSON.stringify(favoritos));
-        alert("Livro adicionado aos favoritos!");
+        Swal.fire({
+            title: 'Livro adicionado!',
+            text: 'O livro foi adicionado à sua estante.',
+            icon: 'success',
+            background: '#211323',
+            color: '#B98951',
+            confirmButtonText: 'Entendi',
+            confirmButtonColor: '#583D59'
+        });
     }
 }
 
@@ -107,20 +123,48 @@ function mostrarLivroFavorito() {
 
     area.innerHTML = "";
 
-    favoritos.forEach(function(livro) {
+    favoritos.forEach(function(livro, indice) {
         area.innerHTML += `
             <div class="col-12 col-sm-6 col-lg-4 col-xl-3 g-4">
-                <div class="card-favorito">
-                    <img src="${livro.imagem}" alt="Capa de ${livro.nome}">
-                    <h5>${livro.nome}</h5>
-                    <p>${livro.categoria}</p>
-                    <p class="preco">${livro.preco}</p>
+            <div class="card-livro">
+                <img src="${livro.imagem}" alt="Capa de ${livro.nome}">
+                <h5>${livro.nome}</h5>
+                <p>${livro.categoria}</p>
+                <p class="preco">${livro.preco}</p>
+                <div class="col-12 col-sm-6 col-lg-6" onclick="removerLivroFavorito(${indice})">
+                    <a class="botao-favorito btn"> Remover <i class="bi bi-trash"></i></a>
                 </div>
             </div>
+            </div>
+        </div>
         `;
     });
 
-    document.getElementById("aviso").hidden = lista.length > 0;
+    const mensagem = document.getElementById("aviso");
+
+    if(favoritos.length == 0)
+    {
+        mensagem.innerHTML = "";
+        mensagem.textContent = "Nenhum livro encontrado.";
+    }
+}
+
+function removerLivroFavorito(indice) {
+    const favoritos = JSON.parse(localStorage.getItem("livrosFavoritos")) || [];
+
+    favoritos.splice(indice, 1);
+
+    localStorage.setItem("livrosFavoritos", JSON.stringify(favoritos));
+
+    const mensagem = document.getElementById("aviso");
+
+    if(favoritos.length == 0)
+    {
+        mensagem.innerHTML = "";
+        mensagem.textContent = "Nenhum livro encontrado.";
+    }
+
+    mostrarLivroFavorito();
 }
 mostrarLivroFavorito();
 
